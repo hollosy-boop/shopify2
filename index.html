@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Studio — Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0d0b;
+    --ink-soft: #4a4740;
+    --ink-muted: #8a8680;
+    --surface: #f7f5f0;
+    --white: #ffffff;
+    --accent: #2d6a3f;
+    --accent-light: #e8f0eb;
+    --accent-mid: #4a9660;
+    --border: rgba(14,13,11,0.10);
+    --border-strong: rgba(14,13,11,0.18);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    background: var(--ink); color: var(--white);
+    padding: 8px 18px; border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    max-width: 860px; margin: 0 auto;
+    padding: 80px 2rem 60px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink-soft);
+    max-width: 580px; margin: 0 auto 2rem;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* VALUE PROP STRIP */
+  .vp-strip {
+    background: var(--ink);
+    margin: 0 2rem;
+    border-radius: 18px;
+    padding: 2.5rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .vp-divider { background: rgba(255,255,255,0.12); }
+  .vp-item {
+    padding: 0.5rem 2rem;
+    text-align: center;
+  }
+  .vp-item:first-child { padding-left: 0.5rem; }
+  .vp-item:last-child { padding-right: 0.5rem; }
+  .vp-icon {
+    font-size: 1.5rem; margin-bottom: 0.6rem;
+    display: block;
+  }
+  .vp-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .vp-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  .section-sub {
+    font-size: 0.95rem; color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+    max-width: 540px;
+  }
+
+  /* PRICING TIERS */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+  .tier {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tier:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+  }
+  .tier.featured {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .tier.featured .tier-name { color: rgba(255,255,255,0.6); }
+  .tier.featured .tier-price { color: #fff; }
+  .tier.featured .tier-price-note { color: rgba(255,255,255,0.45); }
+  .tier.featured .tier-desc { color: rgba(255,255,255,0.6); }
+  .tier.featured .tier-item { color: rgba(255,255,255,0.8); }
+  .tier.featured .tier-item::before { color: var(--accent-mid); }
+  .tier.featured .tier-divider { background: rgba(255,255,255,0.1); }
+  .featured-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 100px;
+    white-space: nowrap;
+  }
+  .tier-name {
+    font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .tier-price {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .tier-price sup {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 300;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+  .tier-price-note {
+    font-size: 12px; color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .tier-desc {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier.featured .tier-desc { border-color: rgba(255,255,255,0.1); }
+  .tier-items { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .tier-item {
+    font-size: 13px; color: var(--ink-soft);
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.4;
+  }
+  .tier-item::before {
+    content: '✓';
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+  .tier-cta {
+    display: block; width: 100%; text-align: center;
+    padding: 11px 0; border-radius: 100px;
+    font-size: 13.5px; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .tier-cta-outline {
+    background: transparent;
+    border: 1.5px solid var(--border-strong);
+    color: var(--ink);
+  }
+  .tier-cta-outline:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tier-cta-solid {
+    background: var(--accent);
+    color: #fff;
+  }
+  .tier-cta-solid:hover { background: #22532e; }
+
+  /* RETAINER */
+  .retainer-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1rem;
+  }
+  .ret-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ret-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .ret-tier {
+    font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-muted); margin-bottom: 0.6rem;
+  }
+  .ret-price {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.15rem;
+  }
+  .ret-mo { font-size: 12px; color: var(--ink-muted); margin-bottom: 0.9rem; }
+  .ret-items { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .ret-item {
+    font-size: 12.5px; color: var(--ink-soft);
+    display: flex; align-items: flex-start; gap: 7px;
+  }
+  .ret-item::before { content: '→'; color: var(--accent); flex-shrink: 0; font-size: 12px; }
+
+  /* BREAKDOWN TABLE */
+  .breakdown-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .breakdown-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.75rem;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .btab {
+    font-size: 13px; font-weight: 500;
+    padding: 1rem 1.25rem;
+    cursor: pointer; border: none; background: none;
+    color: var(--ink-muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .btab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .btab:hover { color: var(--ink); }
+  .breakdown-body { padding: 1.75rem; display: none; }
+  .breakdown-body.active { display: block; }
+  table.bk {
+    width: 100%; border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.bk thead th {
+    font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 0.75rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  table.bk thead th:last-child { text-align: right; }
+  table.bk tbody tr { border-bottom: 1px solid var(--border); }
+  table.bk tbody tr:last-child { border-bottom: none; }
+  table.bk tbody td { padding: 0.85rem 0.75rem; vertical-align: top; }
+  table.bk tbody td:last-child { text-align: right; white-space: nowrap; font-weight: 500; }
+  .bk-service { font-weight: 500; display: block; margin-bottom: 2px; }
+  .bk-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+  .bk-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 100px;
+    display: inline-block; white-space: nowrap;
+  }
+  .bk-core { background: var(--accent-light); color: var(--accent); border: 1px solid rgba(45,106,63,0.2); }
+  .bk-brand { background: #fef3e2; color: #7c4700; border: 1px solid rgba(124,71,0,0.2); }
+  .bk-opt  { background: #f0f0f0; color: #555; border: 1px solid rgba(0,0,0,0.1); }
+  .bk-total {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .bk-total-label { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+  .bk-total-price {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .bk-note {
+    font-size: 12px; color: var(--ink-muted);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .why-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    transition: transform 0.2s;
+  }
+  .why-card:hover { transform: translateY(-2px); }
+  .why-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    opacity: 0.35;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .why-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .why-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* MARKET NOTE */
+  .market-note {
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 2.5rem;
+    color: rgba(255,255,255,0.8);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .mn-label {
+    font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 0.5rem;
+  }
+  .mn-title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .mn-body { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+  .mn-body strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  /* FAQ */
+  .faq { max-width: 660px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 0;
+  }
+  .faq-q {
+    font-size: 14.5px; font-weight: 500;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    user-select: none;
+  }
+  .faq-icon { color: var(--accent); font-size: 1.1rem; flex-shrink: 0; transition: transform 0.2s; }
+  .faq-a {
+    font-size: 13.5px; color: var(--ink-soft);
+    line-height: 1.65; overflow: hidden;
+    max-height: 0; transition: max-height 0.3s ease, padding 0.2s;
+    padding-top: 0;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-top: 0.65rem; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* CTA FOOTER */
+  .cta-footer {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .cta-footer h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .cta-footer p { font-size: 14px; color: var(--ink-soft); max-width: 440px; margin: 0 auto 1.75rem; }
+  .cta-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 12px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    padding: 12px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 500; border: 1.5px solid var(--border-strong);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 1.5rem 2rem 3rem;
+    font-size: 12px; color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .tiers, .retainer-grid, .why-grid { grid-template-columns: 1fr; }
+    .vp-strip { grid-template-columns: 1fr; }
+    .vp-divider { display: none; }
+    .market-note { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Shopify <span>Studio</span></a>
+  <a class="nav-cta" href="#contact">Get a free audit →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Transparent pricing for Slovak e-shops</div>
+  <h1>Brand-first Shopify stores,<br><em>built to convert</em></h1>
+  <p class="hero-sub">We are a branding agency with a dedicated development team. Every store we build starts with strategy and identity — then we bring it to life on Shopify, end to end.</p>
+</section>
+
+<!-- VALUE PROP STRIP -->
+<div class="section" style="padding-bottom: 3.5rem;">
+  <div class="vp-strip reveal">
+    <div class="vp-item">
+      <span class="vp-icon">🎨</span>
+      <span class="vp-title">Branding + dev, one team</span>
+      <span class="vp-desc">No brief lost in translation. Strategy, identity, and code under one roof.</span>
+    </div>
+    <div class="vp-divider"></div>
+    <div class="vp-item">
+      <span class="vp-icon">🇸🇰</span>
+      <span class="vp-title">Local market expertise</span>
+      <span class="vp-desc">Zásilkovna, Stripe, EU VAT, Slovak & Czech language — configured correctly from day one.</span>
+    </div>
+    <div class="vp-divider"></div>
+    <div class="vp-item">
+      <span class="vp-icon">📈</span>
+      <span class="vp-title">Built for growth</span>
+      <span class="vp-desc">Stores designed to scale — from first sale to €1M GMV and beyond.</span>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Packages</div>
+    <h2 class="section-title">Choose your starting point</h2>
+    <p class="section-sub">Fixed-scope packages with no hidden costs. Every package includes our brand thinking — not just technical setup.</p>
+  </div>
+
+  <div class="tiers reveal">
+
+    <!-- LAUNCH -->
+    <div class="tier">
+      <div class="tier-name">Launch</div>
+      <div class="tier-price"><sup>€</sup>2 900</div>
+      <div class="tier-price-note">one-time · theme-based</div>
+      <div class="tier-desc">For new businesses ready to open their first professional Shopify store within 3 weeks.</div>
+      <ul class="tier-items">
+        <li class="tier-item">Shopify store setup & configuration</li>
+        <li class="tier-item">Premium theme selection & brand customisation</li>
+        <li class="tier-item">Product catalogue structure (up to 50 SKUs)</li>
+        <li class="tier-item">Zásilkovna + Stripe / GoPay integration</li>
+        <li class="tier-item">Basic Klaviyo welcome flow setup</li>
+        <li class="tier-item">On-site SEO foundation (meta, sitemap)</li>
+        <li class="tier-item">QA & go-live support</li>
+      </ul>
+      <a class="tier-cta tier-cta-outline" href="#contact">Start a project</a>
+    </div>
+
+    <!-- BRAND STORE — FEATURED -->
+    <div class="tier featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="tier-name">Brand Store</div>
+      <div class="tier-price"><sup>€</sup>6 500</div>
+      <div class="tier-price-note">one-time · custom designed</div>
+      <div class="tier-desc">A fully custom-designed store where your brand identity drives every pixel — built by our branding team, coded by our developers.</div>
+      <ul class="tier-items">
+        <li class="tier-item">Everything in Launch, plus:</li>
+        <li class="tier-item">Brand identity system (logo, palette, typography)</li>
+        <li class="tier-item">Custom Shopify theme — no templates</li>
+        <li class="tier-item">Up to 200 SKUs catalogue setup</li>
+        <li class="tier-item">Advanced Klaviyo flows (abandon, post-purchase)</li>
+        <li class="tier-item">CRO-optimised product pages</li>
+        <li class="tier-item">GA4 + server-side tracking setup</li>
+        <li class="tier-item">30-day post-launch support included</li>
+      </ul>
+      <a class="tier-cta tier-cta-solid" href="#contact">Start a project</a>
+    </div>
+
+    <!-- SCALE -->
+    <div class="tier">
+      <div class="tier-name">Scale</div>
+      <div class="tier-price"><sup>€</sup>14 000<span style="font-size:1.1rem">+</span></div>
+      <div class="tier-price-note">scoped per project</div>
+      <div class="tier-desc">For mid-market brands rebuilding, migrating to Shopify Plus, or expanding to multiple markets.</div>
+      <ul class="tier-items">
+        <li class="tier-item">Everything in Brand Store, plus:</li>
+        <li class="tier-item">Full UX audit & conversion strategy</li>
+        <li class="tier-item">ERP / CRM / PIM integration</li>
+        <li class="tier-item">Shopify Plus migration & Checkout Extensibility</li>
+        <li class="tier-item">Multi-language & multi-currency setup</li>
+        <li class="tier-item">Performance optimisation (Core Web Vitals)</li>
+        <li class="tier-item">Custom app development if needed</li>
+        <li class="tier-item">Dedicated PM throughout</li>
+      </ul>
+      <a class="tier-cta tier-cta-outline" href="#contact">Request a scope</a>
+    </div>
+
+  </div>
+  <p style="font-size:12px;color:var(--ink-muted);margin-top:1rem;text-align:center;">All prices exclude VAT. Payments in EUR or CZK available.</p>
+</section>
+
+<!-- SERVICE BREAKDOWN -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Transparent breakdown</div>
+    <h2 class="section-title">What goes into each price</h2>
+    <p class="section-sub">See exactly what you're paying for. No surprises after the SOW is signed.</p>
+  </div>
+
+  <div class="breakdown-wrap reveal">
+    <div class="breakdown-tabs">
+      <button class="btab active" onclick="showBK('launch', this)">Launch — €2,900</button>
+      <button class="btab" onclick="showBK('brand', this)">Brand Store — €6,500</button>
+      <button class="btab" onclick="showBK('scale', this)">Scale — €14,000+</button>
+    </div>
+
+    <!-- LAUNCH BREAKDOWN -->
+    <div class="breakdown-body active" id="bk-launch">
+      <table class="bk">
+        <thead><tr><th>Service</th><th>Scope</th><th>Type</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="bk-service">Store setup & platform config</span><span class="bk-desc">Shopify account, domain, plan, payment gateway (Stripe/GoPay), shipping zones, EU VAT setup</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~4 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€350</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Theme selection & brand customisation</span><span class="bk-desc">Premium theme (licence included), colour system, typography, logo placement, mobile-first QA</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~12 hrs</td>
+            <td><span class="bk-badge bk-brand">Brand</span></td>
+            <td>€900</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Product catalogue setup</span><span class="bk-desc">Upload & structure up to 50 SKUs, collections, tags, metadata and alt tags for SEO</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~6 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€450</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Homepage & key pages</span><span class="bk-desc">Hero, About, Contact, Privacy & Returns — conversion-led copy-ready layouts</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~8 hrs</td>
+            <td><span class="bk-badge bk-brand">Brand</span></td>
+            <td>€600</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Local integrations</span><span class="bk-desc">Zásilkovna pickup points, GoPay or Stripe checkout, Slovak & Czech language strings</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~5 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€350</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">SEO foundation & analytics</span><span class="bk-desc">Meta titles/descriptions, image alt tags, sitemap, Google Search Console, basic GA4</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~4 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€250</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">QA, testing & launch</span><span class="bk-desc">Cross-browser/device QA, checkout test, go-live checklist, launch-day availability</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~3 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bk-total">
+        <span class="bk-total-label">Launch package total</span>
+        <span class="bk-total-price">€2,900</span>
+      </div>
+      <p class="bk-note">Our standard rate for this work is €65–€85/hr. Package pricing makes budgeting predictable for new businesses.</p>
+    </div>
+
+    <!-- BRAND STORE BREAKDOWN -->
+    <div class="breakdown-body" id="bk-brand">
+      <table class="bk">
+        <thead><tr><th>Service</th><th>Scope</th><th>Type</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="bk-service">Brand identity system</span><span class="bk-desc">Logo design, colour palette, typography selection, brand guidelines document</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~20 hrs</td>
+            <td><span class="bk-badge bk-brand">Brand</span></td>
+            <td>€1,500</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Custom Shopify theme — design</span><span class="bk-desc">Full UX/UI design in Figma: homepage, PDP, PLP, cart, checkout, mobile breakpoints</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~24 hrs</td>
+            <td><span class="bk-badge bk-brand">Brand</span></td>
+            <td>€1,600</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Custom Shopify theme — development</span><span class="bk-desc">Liquid/JS/CSS build from Figma designs; custom sections, interactive elements</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~30 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€2,100</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Catalogue & integrations setup</span><span class="bk-desc">Up to 200 SKUs, Zásilkovna, GoPay/Stripe, SK/CZ localisation, EU VAT</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~10 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€650</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Email marketing setup</span><span class="bk-desc">Klaviyo integration, welcome flow, abandoned cart, post-purchase sequence</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~8 hrs</td>
+            <td><span class="bk-badge bk-opt">Add-on</span></td>
+            <td>€500</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Analytics & tracking</span><span class="bk-desc">GA4 setup, server-side tracking via GTM, event tracking for add-to-cart, checkout steps</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~6 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€400</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">QA, launch & 30-day support</span><span class="bk-desc">Full regression testing, client UAT, launch window, 30 days of priority fixes post-launch</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">included</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bk-total">
+        <span class="bk-total-label">Brand Store package total</span>
+        <span class="bk-total-price">€6,500</span>
+      </div>
+      <p class="bk-note">This is where the branding agency advantage becomes tangible — brand strategy and Shopify development from a single team means the store looks exactly how the brand should feel. No coordination overhead.</p>
+    </div>
+
+    <!-- SCALE BREAKDOWN -->
+    <div class="breakdown-body" id="bk-scale">
+      <table class="bk">
+        <thead><tr><th>Service</th><th>Scope</th><th>Type</th><th>Est. price</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="bk-service">Discovery, audit & strategy</span><span class="bk-desc">Full store audit, analytics review, CRO baseline, competitor analysis, scope definition</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~16 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€1,000–€2,000</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Full brand & UX redesign</span><span class="bk-desc">Brand refresh or new identity + full UX/UI design system, Figma prototypes, design QA</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~40 hrs</td>
+            <td><span class="bk-badge bk-brand">Brand</span></td>
+            <td>€2,500–€4,000</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Custom theme development</span><span class="bk-desc">Complex Liquid/Hydrogen build, custom sections, headless components if required</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~50–80 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€3,500–€6,000</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Systems integration</span><span class="bk-desc">ERP (Pohoda, SAP), CRM, PIM or custom API. Complexity determines price.</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~20–40 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€1,500–€3,500</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Shopify Plus & multi-market</span><span class="bk-desc">Plus migration, Checkout Extensibility, Shopify Flow, multi-language/currency setup</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~20 hrs</td>
+            <td><span class="bk-badge bk-opt">If needed</span></td>
+            <td>€1,500–€3,000</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">Performance & analytics</span><span class="bk-desc">Core Web Vitals sprint, server-side tracking, custom dashboards, attribution modelling</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">~12 hrs</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>€800–€1,500</td>
+          </tr>
+          <tr>
+            <td><span class="bk-service">PM, QA & launch</span><span class="bk-desc">Dedicated PM throughout, full regression QA, stakeholder sign-off, launch coordination</span></td>
+            <td style="color:var(--ink-muted);font-size:13px;">included</td>
+            <td><span class="bk-badge bk-core">Core</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="bk-total">
+        <span class="bk-total-label">Scale project estimate</span>
+        <span class="bk-total-price">€14,000 – €25,000+</span>
+      </div>
+      <p class="bk-note">Scale projects are scoped individually after a paid discovery sprint. The discovery fee (€1,000) is credited toward the full project if you proceed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ONGOING RETAINERS -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Ongoing support</div>
+    <h2 class="section-title">Keep growing after launch</h2>
+    <p class="section-sub">Monthly retainers for stores that want continuous improvement — CRO, new features, and a partner who knows their store inside out.</p>
+  </div>
+
+  <div class="retainer-grid reveal">
+    <div class="ret-card">
+      <div class="ret-tier">Support</div>
+      <div class="ret-price">€590<span style="font-size:1rem;font-weight:300">/mo</span></div>
+      <div class="ret-mo">~8 hours · min. 3 months</div>
+      <ul class="ret-items">
+        <li class="ret-item">Bug fixes & minor theme tweaks</li>
+        <li class="ret-item">App updates & monitoring</li>
+        <li class="ret-item">Monthly performance report</li>
+        <li class="ret-item">Priority response within 24h</li>
+      </ul>
+    </div>
+    <div class="ret-card" style="border-color: var(--accent); border-width:2px;">
+      <div style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;">Most popular</div>
+      <div class="ret-tier">Growth</div>
+      <div class="ret-price">€1,490<span style="font-size:1rem;font-weight:300">/mo</span></div>
+      <div class="ret-mo">~20 hours · min. 3 months</div>
+      <ul class="ret-items">
+        <li class="ret-item">Everything in Support, plus:</li>
+        <li class="ret-item">CRO testing & A/B experiments</li>
+        <li class="ret-item">New landing pages & campaign builds</li>
+        <li class="ret-item">Email flow optimisation</li>
+        <li class="ret-item">Bi-weekly strategy call</li>
+      </ul>
+    </div>
+    <div class="ret-card">
+      <div class="ret-tier">Partner</div>
+      <div class="ret-price">€2,990<span style="font-size:1rem;font-weight:300">/mo</span></div>
+      <div class="ret-mo">~40 hours · 6-month min.</div>
+      <ul class="ret-items">
+        <li class="ret-item">Everything in Growth, plus:</li>
+        <li class="ret-item">Dedicated developer + brand lead</li>
+        <li class="ret-item">Full roadmap ownership</li>
+        <li class="ret-item">Seasonal campaign production</li>
+        <li class="ret-item">Weekly calls, quarterly strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET CONTEXT NOTE -->
+<section class="section">
+  <div class="market-note reveal">
+    <div>
+      <div class="mn-label">Slovak market context</div>
+      <h3 class="mn-title">Why these prices work here</h3>
+    </div>
+    <div class="mn-body">
+      <strong>Our prices are 30–50% below Western European agency rates</strong> — not because the quality is lower, but because our team is based in Slovakia. You get the same Shopify expertise, the same design rigour, and the advantage of an agency that understands the local market. We handle Zásilkovna, GoPay, SK/CZ localisation, and EU VAT compliance natively. Compared to a UK or German Shopify agency quoting €15,000–€60,000 for the same scope, we give you a significant cost advantage — with the added benefit of being reachable in your time zone and language.
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Our advantage</div>
+    <h2 class="section-title">Brand agency meets development team</h2>
+    <p class="section-sub">This combination is rare. Most Shopify agencies are dev shops. Most branding agencies hand off to developers. We do both.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">One brief, one team</div>
+      <div class="why-desc">Your brand strategy, visual identity, and Shopify store are built together — not in sequence across two agencies. Fewer handoffs means fewer compromises.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Stores that look like brands</div>
+      <div class="why-desc">We start with who you are before we touch Shopify. The result is a store that feels intentional — not like a configured theme.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Slovak & Czech market-ready</div>
+      <div class="why-desc">Zásilkovna, GoPay, SK/CZ languages, EU VAT, GDPR compliance — configured correctly from the start. No extra consultants needed.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Shopify-only focus</div>
+      <div class="why-desc">We don't build on WooCommerce, Wix, or custom stacks. Shopify is our platform — we know its limits, its ecosystem, and its growth levers deeply.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Frequently asked</h2>
+  </div>
+  <div class="faq reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Do I need branding first, or can I come with an existing brand? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Either works. If you have an existing brand, we apply it to your Shopify store. If you need branding, the Brand Store package includes identity work. We'll tell you honestly if your existing brand needs a refresh before we build.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">How long does a project take? <span class="faq-icon">+</span></div>
+      <div class="faq-a">The Launch package typically takes 2–3 weeks. The Brand Store takes 5–7 weeks depending on feedback cycles. Scale projects are planned in detail during the discovery sprint — typically 10–16 weeks for complex builds.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Do you work with clients outside Slovakia? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes. We work remotely across the Slovak, Czech, Austrian, and wider CEE market. All our processes are set up for remote collaboration. We communicate in Slovak, Czech, and English.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Can I start with a retainer without a project? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes, if you already have a Shopify store and need ongoing support or improvement work. We'll do a free 30-minute audit call first to make sure the retainer makes sense for your situation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">What's not included in the packages? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Product photography, copywriting, paid advertising management, and Shopify plan fees are not included. We can recommend trusted partners for these. App subscription costs (Klaviyo, etc.) are paid directly by you to the app providers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">How do payments work? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Projects are split: 50% to start, 50% on launch. Retainers are billed monthly in advance. We invoice in EUR with standard 14-day payment terms. CZK invoicing is available on request.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="contact">
+  <div class="cta-footer reveal">
+    <h2>Ready to start?<br>Get a free store audit.</h2>
+    <p>We'll review your existing store — or your concept — and tell you honestly what it needs and what it would cost. No pitch, no pressure.</p>
+    <div class="cta-btns">
+      <a class="btn-primary" href="mailto:hello@shopifystudio.sk">Book a free audit →</a>
+      <a class="btn-ghost" href="tel:+421900000000">Call us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shopify Studio s.r.o. · Bratislava, Slovakia · All prices excl. VAT · Not affiliated with Shopify Inc.</p>
+</footer>
+
+<script>
+  // Breakdown tab switcher
+  function showBK(id, btn) {
+    document.querySelectorAll('.breakdown-body').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.btab').forEach(b => b.classList.remove('active'));
+    document.getElementById('bk-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // FAQ accordion
+  function toggleFAQ(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
